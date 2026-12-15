@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6201
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.marketingautomationcampaignlead.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6201")
+  (:iri-base "https://itonami.cloud/ns/marketing-automation-campaign-lead#")
+
+  (class :marketing-automation-campaign-lead/CampaignSend
+    (:extends [:kotoba/Resource])
+    (:implements [:marketing-automation-campaign-lead/DomainGovernedArtifact])
+    (:primary-key :marketing-automation-campaign-lead/sendId)
+    (:required [:marketing-automation-campaign-lead/sendId :marketing-automation-campaign-lead/campaignId :marketing-automation-campaign-lead/contactId :marketing-automation-campaign-lead/sentAt :marketing-automation-campaign-lead/consentGatePassed :marketing-automation-campaign-lead/doubleSendBlocked :marketing-automation-campaign-lead/channelType :marketing-automation-campaign-lead/consentId :marketing-automation-campaign-lead/historyId :marketing-automation-campaign-lead/stageId])
+    (:invariant "No campaign send may proceed unless consent-revoked-send-gate passes and no prior send exists for the same contact-campaign pair.")
+    (:meaning "Domain governor enforcing four checks: rbac, consent-revoked-send-gate, double-send-gate, and stage-sequence-gate before any commit."))
+
+  (class :marketing-automation-campaign-lead/LeadLifecycleStage
+    (:extends [:kotoba/Resource])
+    (:implements [:marketing-automation-campaign-lead/DomainGovernedArtifact])
+    (:primary-key :marketing-automation-campaign-lead/stageId)
+    (:required [:marketing-automation-campaign-lead/stageId :marketing-automation-campaign-lead/leadId :marketing-automation-campaign-lead/stageName :marketing-automation-campaign-lead/enteredAt :marketing-automation-campaign-lead/sequenceIndex :marketing-automation-campaign-lead/isValidTransition])
+    (:invariant "All proposed lead scores must be validated against engagement-history ground truth before acceptance.")
+    (:meaning "LLM-driven marketing operations actor that orchestrates campaign sends and lead lifecycle transitions through the langgraph StateGraph runti"))
+
+  (class :marketing-automation-campaign-lead/ConsentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:marketing-automation-campaign-lead/DomainGovernedArtifact])
+    (:primary-key :marketing-automation-campaign-lead/consentId)
+    (:required [:marketing-automation-campaign-lead/consentId :marketing-automation-campaign-lead/contactId :marketing-automation-campaign-lead/grantedAt :marketing-automation-campaign-lead/revokedAt :marketing-automation-campaign-lead/isRevoked :marketing-automation-campaign-lead/consentSource])
+    (:invariant "Ledger entries are never modified or deleted once appended; append-ledger! is the sole mutation primitive.")
+    (:meaning "Immutable append-only audit ledger (marketing.store/ledger) that records every governed operation with actor identity and outcome."))
+
+  (class :marketing-automation-campaign-lead/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:marketing-automation-campaign-lead/DomainGovernedArtifact])
+    (:primary-key :marketing-automation-campaign-lead/ledgerEntryId)
+    (:required [:marketing-automation-campaign-lead/ledgerEntryId :marketing-automation-campaign-lead/operationType :marketing-automation-campaign-lead/actorId :marketing-automation-campaign-lead/occurredAt :marketing-automation-campaign-lead/outcome :marketing-automation-campaign-lead/payloadHash :marketing-automation-campaign-lead/stageId])
+    (:invariant "A lead may only advance to the next valid stage in the sequence; backward transitions and stage-skipping are rejected.")
+    (:meaning "Validation gate ensuring lead lifecycle transitions follow the defined forward-step sequence without skipping or reversing stages."))
+
+  (class :marketing-automation-campaign-lead/EngagementHistory
+    (:extends [:kotoba/Resource])
+    (:implements [:marketing-automation-campaign-lead/DomainGovernedArtifact])
+    (:primary-key :marketing-automation-campaign-lead/historyId)
+    (:required [:marketing-automation-campaign-lead/historyId :marketing-automation-campaign-lead/contactId :marketing-automation-campaign-lead/openRate :marketing-automation-campaign-lead/clickRate :marketing-automation-campaign-lead/replyCount :marketing-automation-campaign-lead/lastEngagedAt])
+    (:invariant "No two CampaignSend records may exist for the same contactId-campaignId pair with sentAt within the deduplication window.")
+    (:meaning "Prevention gate that blocks duplicate campaign sends to the same contact for the same campaign within a defined window."))
+
+  (class :marketing-automation-campaign-lead/CampaignDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:marketing-automation-campaign-lead/DomainGovernedArtifact])
+    (:primary-key :marketing-automation-campaign-lead/campaignId)
+    (:required [:marketing-automation-campaign-lead/campaignId :marketing-automation-campaign-lead/campaignName :marketing-automation-campaign-lead/targetSegment :marketing-automation-campaign-lead/scheduledAt :marketing-automation-campaign-lead/isActive :marketing-automation-campaign-lead/contentTemplate])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A marketing campaign definition containing targeting criteria, content, and scheduling parameters."))
+
+  (relation :marketing-automation-campaign-lead/campaignSends
+    (:from :marketing-automation-campaign-lead/CampaignDefinition)
+    (:to :marketing-automation-campaign-lead/CampaignSend)
+    (:foreign-key :marketing-automation-campaign-lead/campaignId))
+
+  (relation :marketing-automation-campaign-lead/contactConsent
+    (:from :marketing-automation-campaign-lead/ConsentRecord)
+    (:to :marketing-automation-campaign-lead/CampaignSend)
+    (:foreign-key :marketing-automation-campaign-lead/consentId))
+
+  (relation :marketing-automation-campaign-lead/leadStageHistory
+    (:from :marketing-automation-campaign-lead/LeadLifecycleStage)
+    (:to :marketing-automation-campaign-lead/AuditLedgerEntry)
+    (:foreign-key :marketing-automation-campaign-lead/stageId))
+
+  (relation :marketing-automation-campaign-lead/engagementForContact
+    (:from :marketing-automation-campaign-lead/EngagementHistory)
+    (:to :marketing-automation-campaign-lead/CampaignSend)
+    (:foreign-key :marketing-automation-campaign-lead/historyId))
+
+  (relation :marketing-automation-campaign-lead/stageAuditTrail
+    (:from :marketing-automation-campaign-lead/LeadLifecycleStage)
+    (:to :marketing-automation-campaign-lead/CampaignSend)
+    (:foreign-key :marketing-automation-campaign-lead/stageId))
+
+  (action :marketing-automation-campaign-lead/dispatch-campaign-send
+    (:target :marketing-automation-campaign-lead/CampaignSend)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new campaign send event after validating consent-revoked-send-gate and double-send-gate checks."))
+
+  (action :marketing-automation-campaign-lead/advance-lead-stage
+    (:target :marketing-automation-campaign-lead/LeadLifecycleStage)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a lead to the next lifecycle stage, enforcing stage-sequence-gate validation for valid forward steps only."))
+
+  (action :marketing-automation-campaign-lead/revoke-contact-consent
+    (:target :marketing-automation-campaign-lead/ConsentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a consent record as revoked, which blocks all future campaign sends to the associated contact."))
+
+  (action :marketing-automation-campaign-lead/append-audit-entry
+    (:target :marketing-automation-campaign-lead/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger recording the outcome of a governed operation."))
+
+  (action :marketing-automation-campaign-lead/validate-lead-score
+    (:target :marketing-automation-campaign-lead/EngagementHistory)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Compares a proposed lead score against engagement-history ground truth to detect scoring anomalies."))
+
+)
