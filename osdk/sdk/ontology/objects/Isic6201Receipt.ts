@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CampaignSend } from './CampaignSend.js';
+import type { Isic6201SchemeEntry } from './Isic6201SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,44 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CampaignDefinition {
+export namespace Isic6201Receipt {
   export type PropertyKeys =
-    | 'campaignId'
-    | 'campaignName'
-    | 'contentTemplate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'scheduledAt'
-    | 'targetSegment'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly sends: CampaignSend.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6201SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CampaignId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly campaignId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'CampaignName'
-     */
-    readonly campaignName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ContentTemplate'
-     */
-    readonly contentTemplate: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +70,39 @@ export namespace CampaignDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledAt'
+     *   display name: 'ReceiptId'
      */
-    readonly scheduledAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TargetSegment'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetSegment: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace CampaignDefinition {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CampaignDefinition, CampaignDefinition.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6201Receipt, Isic6201Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CampaignDefinition.Props = keyof CampaignDefinition.Props,
-  > = $Osdk.Instance<CampaignDefinition, OPTIONS, K>;
+    K extends keyof Isic6201Receipt.Props = keyof Isic6201Receipt.Props,
+  > = $Osdk.Instance<Isic6201Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CampaignDefinition.Props = keyof CampaignDefinition.Props,
+    K extends keyof Isic6201Receipt.Props = keyof Isic6201Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CampaignDefinition extends $ObjectTypeDefinition {
+export interface Isic6201Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CampaignDefinition';
-  primaryKeyApiName: 'campaignId';
+  apiName: 'Isic6201Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CampaignDefinition.ObjectSet;
-    props: CampaignDefinition.Props;
-    linksType: CampaignDefinition.Links;
-    strictProps: CampaignDefinition.StrictProps;
-    requiredProps: 'campaignId';
-    apiName: 'CampaignDefinition';
-    description: 'A marketing campaign definition containing targeting criteria, content, and scheduling parameters.';
-    displayName: 'Campaign Definition';
+    objectSet: Isic6201Receipt.ObjectSet;
+    props: Isic6201Receipt.Props;
+    linksType: Isic6201Receipt.Links;
+    strictProps: Isic6201Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic6201Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6201.';
+    displayName: 'ISIC-6201 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +160,24 @@ export interface CampaignDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sends: $ObjectMetadata.Link<CampaignSend, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic6201SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'campaignId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CampaignId'
+       *   display name: 'CanonicalTargetId'
        */
-      campaignId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CampaignName'
-       */
-      campaignName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ContentTemplate'
-       */
-      contentTemplate: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +205,39 @@ export interface CampaignDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledAt'
+       *   display name: 'ReceiptId'
        */
-      scheduledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetSegment'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetSegment: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface CampaignDefinition extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CampaignDefinition';
+    rid: 'ri.Isic6201Receipt';
     status: 'ACTIVE';
-    titleProperty: 'campaignId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CampaignDefinition = {
+export const Isic6201Receipt = {
   type: 'object',
-  apiName: 'CampaignDefinition',
+  apiName: 'Isic6201Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'campaignId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CampaignDefinition',
+    rid: 'ri.Isic6201Receipt',
   },
-} satisfies CampaignDefinition & { internalDoNotUseMetadata: { rid: string } } as CampaignDefinition;
+} satisfies Isic6201Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6201Receipt;
