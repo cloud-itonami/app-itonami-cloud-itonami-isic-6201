@@ -1,10 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CampaignDefinition } from './CampaignDefinition.js';
-import type { ConsentRecord } from './ConsentRecord.js';
-import type { EngagementHistory } from './EngagementHistory.js';
-import type { LeadLifecycleStage } from './LeadLifecycleStage.js';
+import type { Isic6201SchemeEntry } from './Isic6201SchemeEntry.js';
+import type { Isic6201CrosswalkEdge } from './Isic6201CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,75 +16,60 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CampaignSend {
+export namespace Isic6201ConceptNode {
   export type PropertyKeys =
-    | 'campaignId'
-    | 'channelType'
-    | 'consentGatePassed'
-    | 'consentId'
-    | 'contactId'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'doubleSendBlocked'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'historyId'
-    | 'sendId'
-    | 'sentAt'
-    | 'stageId'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly campaign: $SingleLinkAccessor<CampaignDefinition>;
-    readonly consentRecord: $SingleLinkAccessor<ConsentRecord>;
-    readonly engagementHistory: $SingleLinkAccessor<EngagementHistory>;
-    readonly stageRecord: $SingleLinkAccessor<LeadLifecycleStage>;
+    readonly crosswalkEdges: Isic6201CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6201SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CampaignId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly campaignId: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ChannelType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly channelType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsentGatePassed'
+     *   display name: 'ClassificationCode'
      */
-    readonly consentGatePassed: $PropType['boolean'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsentId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly consentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ContactId'
-     */
-    readonly contactId: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DoubleSendBlocked'
-     */
-    readonly doubleSendBlocked: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -108,27 +91,33 @@ export namespace CampaignSend {
     /**
      *   property status: active
      *
-     *   display name: 'HistoryId'
+     *   display name: 'HierarchyDepth'
      */
-    readonly historyId: $PropType['string'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SendId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sendId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SentAt'
+     *   display name: 'ParentConceptCode'
      */
-    readonly sentAt: $PropType['timestamp'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StageId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stageId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,35 +133,35 @@ export namespace CampaignSend {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CampaignSend, CampaignSend.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6201ConceptNode, Isic6201ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CampaignSend.Props = keyof CampaignSend.Props,
-  > = $Osdk.Instance<CampaignSend, OPTIONS, K>;
+    K extends keyof Isic6201ConceptNode.Props = keyof Isic6201ConceptNode.Props,
+  > = $Osdk.Instance<Isic6201ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CampaignSend.Props = keyof CampaignSend.Props,
+    K extends keyof Isic6201ConceptNode.Props = keyof Isic6201ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CampaignSend extends $ObjectTypeDefinition {
+export interface Isic6201ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CampaignSend';
-  primaryKeyApiName: 'sendId';
+  apiName: 'Isic6201ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CampaignSend.ObjectSet;
-    props: CampaignSend.Props;
-    linksType: CampaignSend.Links;
-    strictProps: CampaignSend.StrictProps;
-    requiredProps: 'sendId';
-    apiName: 'CampaignSend';
-    description: 'A governed marketing campaign send event that records whether a campaign was dispatched to a contact, gated by consent and double-send checks.';
-    displayName: 'Campaign Send';
+    objectSet: Isic6201ConceptNode.ObjectSet;
+    props: Isic6201ConceptNode.Props;
+    linksType: Isic6201ConceptNode.Links;
+    strictProps: Isic6201ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic6201ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-6201 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -180,63 +169,49 @@ export interface CampaignSend extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      campaign: $ObjectMetadata.Link<CampaignDefinition, false>;
-      consentRecord: $ObjectMetadata.Link<ConsentRecord, false>;
-      engagementHistory: $ObjectMetadata.Link<EngagementHistory, false>;
-      stageRecord: $ObjectMetadata.Link<LeadLifecycleStage, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic6201CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic6201SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sendId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CampaignId'
+       *   display name: 'CanonicalLabel'
        */
-      campaignId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ChannelType'
+       *   display name: 'CanonicalTargetId'
        */
-      channelType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsentGatePassed'
+       *   display name: 'ClassificationCode'
        */
-      consentGatePassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsentId'
+       *   display name: 'ConceptNodeId'
        */
-      consentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ContactId'
-       */
-      contactId: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DoubleSendBlocked'
-       */
-      doubleSendBlocked: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -258,27 +233,33 @@ export interface CampaignSend extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HistoryId'
+       *   display name: 'HierarchyDepth'
        */
-      historyId: $PropertyDef<'string', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SendId'
+       *   display name: 'OntologyVerificationState'
        */
-      sendId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SentAt'
+       *   display name: 'ParentConceptCode'
        */
-      sentAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StageId'
+       *   display name: 'RepositoryAnchorId'
        */
-      stageId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -292,21 +273,21 @@ export interface CampaignSend extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CampaignSend';
+    rid: 'ri.Isic6201ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'sendId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CampaignSend = {
+export const Isic6201ConceptNode = {
   type: 'object',
-  apiName: 'CampaignSend',
+  apiName: 'Isic6201ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sendId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CampaignSend',
+    rid: 'ri.Isic6201ConceptNode',
   },
-} satisfies CampaignSend & { internalDoNotUseMetadata: { rid: string } } as CampaignSend;
+} satisfies Isic6201ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic6201ConceptNode;

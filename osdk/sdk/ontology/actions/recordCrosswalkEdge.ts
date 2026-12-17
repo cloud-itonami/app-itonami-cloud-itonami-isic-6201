@@ -8,26 +8,38 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace advanceLeadStage {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    enteredAt: {
-      displayName: 'EnteredAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,32 +53,32 @@ export namespace advanceLeadStage {
       nullable: false;
       type: 'string';
     };
-    isValidTransition: {
-      displayName: 'IsValidTransition';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    leadId: {
-      displayName: 'LeadId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sequenceIndex: {
-      displayName: 'SequenceIndex';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    stageId: {
-      displayName: 'StageId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    stageName: {
-      displayName: 'StageName';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,28 +98,32 @@ export namespace advanceLeadStage {
   };
 
   /**
-   * Transitions a lead to the next lifecycle stage, enforcing stage-sequence-gate validation for valid forward steps only.
+   * Record a verified crosswalk edge from ISIC-6201.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly enteredAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isValidTransition?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly leadId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sequenceIndex?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly stageId: ActionParam.PrimitiveType<'string'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly stageName: ActionParam.PrimitiveType<'string'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace advanceLeadStage {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transitions a lead to the next lifecycle stage, enforcing stage-sequence-gate validation for valid forward steps only.
+     * Record a verified crosswalk edge from ISIC-6201.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: advanceLeadStage.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<advanceLeadStage.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Transitions a lead to the next lifecycle stage, enforcing stage-sequence-gate validation for valid forward steps only.
+ * Record a verified crosswalk edge from ISIC-6201.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} enteredAt
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isValidTransition]
- * @param {ActionParam.PrimitiveType<"string">} leadId
- * @param {ActionParam.PrimitiveType<"integer">} [sequenceIndex]
- * @param {ActionParam.PrimitiveType<"string">} stageId
- * @param {ActionParam.PrimitiveType<"string">} stageName
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface advanceLeadStage extends ActionDefinition<advanceLeadStage.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'advanceLeadStage';
-    description: 'Transitions a lead to the next lifecycle stage, enforcing stage-sequence-gate validation for valid forward steps only.';
-    displayName: 'Advance Lead Stage';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-6201.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      LeadLifecycleStage: {
+      Isic6201CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: advanceLeadStage.ParamsDefinition;
-    rid: 'ri.action.advance-lead-stage';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'advance-lead-stage';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: advanceLeadStage.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'advanceLeadStage';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'advance-lead-stage';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const advanceLeadStage: advanceLeadStage = {
-  apiName: 'advanceLeadStage',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'advance-lead-stage',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

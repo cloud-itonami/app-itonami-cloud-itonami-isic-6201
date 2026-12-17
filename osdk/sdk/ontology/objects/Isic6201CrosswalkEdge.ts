@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CampaignSend } from './CampaignSend.js';
+import type { Isic6201ConceptNode } from './Isic6201ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,44 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EngagementHistory {
+export namespace Isic6201CrosswalkEdge {
   export type PropertyKeys =
-    | 'clickRate'
-    | 'contactId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'historyId'
-    | 'lastEngagedAt'
-    | 'openRate'
-    | 'replyCount'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly relatedSends: CampaignSend.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6201ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClickRate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly clickRate: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ContactId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly contactId: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace EngagementHistory {
     /**
      *   property status: active
      *
-     *   display name: 'HistoryId'
+     *   display name: 'MappingRelation'
      */
-    readonly historyId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastEngagedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastEngagedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OpenRate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly openRate: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReplyCount'
+     *   display name: 'TargetConceptCode'
      */
-    readonly replyCount: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace EngagementHistory {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EngagementHistory, EngagementHistory.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6201CrosswalkEdge, Isic6201CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EngagementHistory.Props = keyof EngagementHistory.Props,
-  > = $Osdk.Instance<EngagementHistory, OPTIONS, K>;
+    K extends keyof Isic6201CrosswalkEdge.Props = keyof Isic6201CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6201CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EngagementHistory.Props = keyof EngagementHistory.Props,
+    K extends keyof Isic6201CrosswalkEdge.Props = keyof Isic6201CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EngagementHistory extends $ObjectTypeDefinition {
+export interface Isic6201CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EngagementHistory';
-  primaryKeyApiName: 'historyId';
+  apiName: 'Isic6201CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EngagementHistory.ObjectSet;
-    props: EngagementHistory.Props;
-    linksType: EngagementHistory.Links;
-    strictProps: EngagementHistory.StrictProps;
-    requiredProps: 'historyId';
-    apiName: 'EngagementHistory';
-    description: 'Aggregated engagement metrics for a contact used to validate lead scoring against ground truth.';
-    displayName: 'Engagement History';
+    objectSet: Isic6201CrosswalkEdge.ObjectSet;
+    props: Isic6201CrosswalkEdge.Props;
+    linksType: Isic6201CrosswalkEdge.Links;
+    strictProps: Isic6201CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6201CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6201 concepts to external registries.';
+    displayName: 'ISIC-6201 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +160,42 @@ export interface EngagementHistory extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      relatedSends: $ObjectMetadata.Link<CampaignSend, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic6201ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'historyId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClickRate'
+       *   display name: 'CanonicalTargetId'
        */
-      clickRate: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ContactId'
+       *   display name: 'ConceptNodeId'
        */
-      contactId: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface EngagementHistory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HistoryId'
+       *   display name: 'MappingRelation'
        */
-      historyId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastEngagedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastEngagedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OpenRate'
+       *   display name: 'RepositoryAnchorId'
        */
-      openRate: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReplyCount'
+       *   display name: 'TargetConceptCode'
        */
-      replyCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface EngagementHistory extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EngagementHistory';
+    rid: 'ri.Isic6201CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'historyId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EngagementHistory = {
+export const Isic6201CrosswalkEdge = {
   type: 'object',
-  apiName: 'EngagementHistory',
+  apiName: 'Isic6201CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'historyId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EngagementHistory',
+    rid: 'ri.Isic6201CrosswalkEdge',
   },
-} satisfies EngagementHistory & { internalDoNotUseMetadata: { rid: string } } as EngagementHistory;
+} satisfies Isic6201CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6201CrosswalkEdge;

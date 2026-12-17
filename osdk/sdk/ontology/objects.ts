@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { CampaignDefinition } from './objects/CampaignDefinition.js';
-export { CampaignSend } from './objects/CampaignSend.js';
-export { ConsentRecord } from './objects/ConsentRecord.js';
-export { EngagementHistory } from './objects/EngagementHistory.js';
-export { LeadLifecycleStage } from './objects/LeadLifecycleStage.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic6201ConceptNode } from './objects/Isic6201ConceptNode.js';
+export { Isic6201CrosswalkEdge } from './objects/Isic6201CrosswalkEdge.js';
+export { Isic6201Receipt } from './objects/Isic6201Receipt.js';
+export { Isic6201SchemeEntry } from './objects/Isic6201SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
